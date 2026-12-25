@@ -715,7 +715,7 @@ LRESULT CALLBACK proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
     app->sourceLabel=create(app,L"STATIC",L"Source",0,SourceLabel);
     app->destinationLabel=create(app,L"STATIC",L"Destination",0,DestinationLabel);
     app->source =
-        create(app, L"EDIT", L"Choose or drop an archive",
+        create(app, L"EDIT", L"Choose or drop an archive, .ofp, or .ops file",
                ES_READONLY | ES_AUTOHSCROLL, SourcePath, WS_EX_CLIENTEDGE);
     app->browse = create(app, L"BUTTON", L"Open archive", WS_TABSTOP, Browse);
     app->destination =
@@ -788,7 +788,7 @@ LRESULT CALLBACK proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
                          0, StatusText);
     DragAcceptFiles(window, TRUE);
     applyColors(app);
-    report(app,L"Ready. Open a supported archive or firmware image.");
+    report(app,L"Ready. Open a ZIP, .ofp, .ops, or other supported firmware image.");
     setBusy(app, false);
     layout(app);
     return 0;
@@ -912,7 +912,7 @@ LRESULT CALLBACK proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
                     L"super images support slot-0 logical partition "
                     L"extraction.\n\nRaw filesystem "
                     L"parsing, PAC, OZIP, CPB and MBN extraction require dedicated parsers. "
-                    L"OPS packages are listed and extracted automatically, including encrypted manifests and Sahara loaders. OFP: genuine ZIP wrappers use the archive password. Native Qualcomm OFP opens sector-offset and byte-offset packages, including encrypted manifests. A qc:<32 hex key>:<32 hex IV> credential can still be entered in Password, then Reload. MediaTek OFP packages are listed and extracted from the footer table. Full Android OTA major 2 / minor 0 payloads with contiguous REPLACE/BZIP2/XZ/ZERO operations can be extracted; delta OTA payloads are unsupported.",
+                    L".ops files: OPS packages are listed and extracted automatically, including encrypted manifests and Sahara loaders. .ofp files: genuine ZIP wrappers use the archive password. Native Qualcomm OFP opens sector-offset and byte-offset packages, including encrypted manifests. A qc:<32 hex key>:<32 hex IV> credential can still be entered in Password, then Reload. MediaTek MTK OFP packages are listed and extracted from the footer table. Full Android OTA major 2 / minor 0 payloads with contiguous REPLACE/BZIP2/XZ/ZERO operations can be extracted; delta OTA payloads are unsupported.",
                     L"Format support and About", MB_OK | MB_ICONINFORMATION);
         break;
       }

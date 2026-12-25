@@ -1,8 +1,8 @@
 # Phoneway File Unpacker 1.7.0
 
-**Free Windows file unpacker for ZIP, 7Z, RAR, TAR, firmware images, and safe extraction.**
+**Free Windows file unpacker for ZIP, 7Z, RAR, TAR, `.ofp` and `.ops` firmware files, Qualcomm OFP, MediaTek MTK OFP, and OPS packages.**
 
-Phoneway File Unpacker is a native offline Windows x64 app from Phoneway Technical Institute. Open archives, preview files, verify checksums, and extract selected items from a portable EXE.
+Phoneway File Unpacker is a native offline Windows x64 app from Phoneway Technical Institute. Open archives, `.ofp` files, and `.ops` files, preview partitions, verify checksums, and extract selected items from a portable EXE.
 
 [Download File Unpacker EXE](https://github.com/Phoneway/file-unpacker/releases/latest) · [All Phoneway tools](https://github.com/Phoneway/phoneway-open-source) · [MIT License](LICENSE)
 
@@ -17,7 +17,9 @@ Phoneway File Unpacker is a native offline Windows x64 app from Phoneway Technic
 
 - ZIP, ZIP64, 7Z, RAR, TAR, GZIP, BZIP2, XZ, and Zstandard
 - Password ZIP support, preview, hashing, pause, and cancel
-- Android sparse/super images and supported OFP/OPS packages
+- `.ofp` firmware files: Qualcomm OFP and MediaTek MTK OFP
+- `.ops` firmware files: OPS packages with partition listing and extraction
+- Android sparse/super images
 - Safe paths, output limits, and no overwrite of existing files
 - Dark theme and Light toggle
 - Portable EXE for Windows 10 x64, Windows 11 x64, and later Windows
@@ -30,18 +32,19 @@ Get `PhonewayFileUnpacker.exe` from [GitHub Releases](https://github.com/Phonewa
 
 **Does it need an installer?** No. The release is a portable Windows EXE.  
 **Can I extract only selected files?** Yes. Check the files you want, then use Extract checked.  
-**Which Windows versions are supported?** Windows 10 x64, Windows 11 x64, and later Windows.
+**Which Windows versions are supported?** Windows 10 x64, Windows 11 x64, and later Windows.  
+**Does it open OFP and OPS files?** Yes. Open `.ofp` files for Qualcomm OFP and MediaTek MTK OFP, and `.ops` files for OPS packages.
 
 ## Keywords
 
-Windows file unpacker, free ZIP extractor, 7Z RAR unpacker, firmware image extractor, Phoneway File Unpacker, Windows 10 portable EXE.
+Windows file unpacker, free ZIP extractor, 7Z RAR unpacker, OFP unpacker, OPS unpacker, Qualcomm OFP extractor, MediaTek MTK OFP extractor, firmware image extractor, Phoneway File Unpacker, Windows 10 portable EXE.
 
 Use File Unpacker only with archives and firmware you are authorized to open.
 
 ---
 
 
-Open `PhonewayFileUnpacker.exe`, select or drop a supported archive, supported OFP container or Android sparse/raw super image, and choose a destination folder. Navigate the archive folder tree or search names. Select entries and use Preview (first 4096 bytes in hexadecimal and ASCII), Extract selected or Extract all. Enter the password for supported encrypted ZIP files. The application streams extraction to disk and displays actual bytes written, plus percentage when all selected sizes are known. Pause and Resume suspend a running extraction or verification at a data-block boundary while keeping the process open. Cancel releases a paused worker and removes incomplete extraction output. Verify decodes archive payloads, validates available checksums and checks configured output limits without writing destination files. Successfully completed files and directory structure remain; incomplete output is removed. Preserve folders is enabled by default; uncheck it to use the original flattened extraction behavior. Unsafe paths, special links and conflicting existing files are rejected. The output limit defaults to 64 GiB and is configurable. The original archive is read only.
+Open `PhonewayFileUnpacker.exe`, select or drop a supported archive, a `.ofp` file (Qualcomm OFP or MediaTek MTK OFP), a `.ops` file, or an Android sparse/raw super image, and choose a destination folder. Navigate the archive folder tree or search names. Select entries and use Preview (first 4096 bytes in hexadecimal and ASCII), Extract selected or Extract all. Enter the password for supported encrypted ZIP files. The application streams extraction to disk and displays actual bytes written, plus percentage when all selected sizes are known. Pause and Resume suspend a running extraction or verification at a data-block boundary while keeping the process open. Cancel releases a paused worker and removes incomplete extraction output. Verify decodes archive payloads, validates available checksums and checks configured output limits without writing destination files. Successfully completed files and directory structure remain; incomplete output is removed. Preserve folders is enabled by default; uncheck it to use the original flattened extraction behavior. Unsafe paths, special links and conflicting existing files are rejected. The output limit defaults to 64 GiB and is configurable. The original archive is read only.
 
 Tested formats: ZIP/ZIP64, traditional and AES-256 ZIP password encryption, GZIP, TAR, TAR.GZ/TGZ, BZIP2/TAR.BZ2, XZ/TAR.XZ, Zstandard/TAR.ZST, RAR, RAR5 (stored and compressed), 7Z (stored and LZMA compressed), and Android sparse IMG version 1 expansion with RAW, FILL, DONT_CARE and CRC chunks. Android OTA ZIP can be opened as an archive. Extract its `payload.bin` and reopen it to inspect supported full OTA partitions. Sparse images expand to a raw `.raw.img` file. Raw single-device Android super images using logical partition metadata version 10.0–10.2 can be opened to list, preview and extract slot-0 partitions with bounded linear and zero extents. Geometry/header/table SHA-256, device and extent bounds, and output quota are checked. The test fixture uses version 10.0; additional OEM metadata variants, backup-slot handling, retrofit/multi-device layouts and field firmware samples still require verification. A sparse super image can first be expanded and its raw IMG reopened. Full Android OTA payload major version 2, minor version 0 supports ordered, contiguous REPLACE, BZIP2, XZ and ZERO operations with bounded data, per-operation SHA-256 and reconstructed partition SHA-256 validation. Output is streamed with a 64 MiB operation limit and bounded XZ decoder memory. Incremental/delta OTA patches, sparse destination gaps, unverified operation variants, firmware authenticity verification, raw filesystem parsing, scatter processing and protected OPS/PAC/OZIP/CPB/MBN proprietary containers remain unsupported. No extracted content is executed. [AOSP OTA metadata specification](https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main/update_metadata.proto). Unsupported proprietary variants are rejected. ZIP-wrapped OFP requires a genuine ZIP signature and valid ZIP records. The pinned libarchive decoder explicitly failed encrypted RAR4, RAR5 and 7Z fixtures even with their known test passwords. Those encrypted formats are unsupported in this build; multivolume archives remain unverified. Limited to 100,000 listed entries and an aggregate filename memory limit. Listing, preview, hashing, extraction and verification run on background threads. Cancel stops listing, preview, hashing, extraction and verification. Pause applies to extraction, verification and hashing. Insufficient space is checked when the uncompressed size is known and writes are checked in every case. Output budget checks apply even when size is unknown. Listing does not establish payload integrity. Verify and extraction use available archive checksums; raw super validates metadata SHA-256 and partition readability, not partition authentication. Preview is partial.
 
@@ -49,12 +52,18 @@ Tested formats: ZIP/ZIP64, traditional and AES-256 ZIP password encryption, GZIP
 
 The application opens in a dark graphite and emerald workspace with source and destination paths, a five-column native table and separate operation log and preview/report panels. Regular and permitted folder entries start checked. Use Check visible to check the filtered entries, Clear checks to clear all checked entries, and the individual checkboxes to choose files. Extract checked follows the checked entries across filters; Extract all processes all eligible entries. The check count remains global. Folders opens the optional directory tree. Select a row and use Preview for hexadecimal and ASCII content. For native OFP and OPS, the partition table opens automatically. Label and StartAddr use explicit manifest values. Missing labels fall back to the filename. A dash indicates an unavailable address. Search by label, address or filename. The Source offset column displays an actual physical file offset for validated contiguous raw Super and supported native Qualcomm OFP entries. Mapped partitions, sparse images, and general archive entries display a dash where a single offset is unavailable. The operation log lists real actions, output bytes and up to sixteen completed entries per extraction, followed by the actual completion report. The meter displays exact known output progress and a completed state only after success; unknown-size streams show processed bytes until completion. Use Light or Dark to change the appearance. The Reload button lists the current source again using the password or credential entered locally.
 
+## OFP and OPS file names
+
+- `.ofp` — Qualcomm OFP firmware packages, including ZIP-wrapped OFP and native Qualcomm OFP
+- `.ofp` — MediaTek MTK OFP firmware packages
+- `.ops` — OPS firmware packages
+
 ## OFP compatibility
 
-- ZIP-wrapped OFP: genuine ZIP records are decoded by the ZIP engine. Enter the legitimate archive password if required.
-- Native Qualcomm OFP: 512-byte or 4096-byte trailer, sector offsets or byte offsets, encrypted or plaintext manifests. Encrypted packages open automatically. A credential can still be entered in Password as `qc:<32 hex key>:<32 hex IV>` and applied with Reload.
-- MediaTek OFP: footer table listing and extraction, including the encrypted prefix of each entry.
-- OPS: encrypted or plaintext manifests, Sahara loader decryption, and partition extraction.
+- ZIP-wrapped `.ofp`: genuine ZIP records are decoded by the ZIP engine. Enter the legitimate archive password if required.
+- Native Qualcomm OFP `.ofp`: 512-byte or 4096-byte trailer, sector offsets or byte offsets, encrypted or plaintext manifests. Encrypted packages open automatically. A credential can still be entered in Password as `qc:<32 hex key>:<32 hex IV>` and applied with Reload.
+- MediaTek MTK OFP `.ofp`: footer table listing and extraction, including the encrypted prefix of each entry.
+- OPS `.ops`: encrypted or plaintext manifests, Sahara loader decryption, and partition extraction.
 - Select Verify before extraction. Available entry hashes are checked before output is committed. An internal digest establishes consistency with the manifest and does not authenticate the firmware manufacturer.
 - PAC, OZIP, CPB and MBN remain unsupported. No firmware is flashed or executed.
 
@@ -68,6 +77,6 @@ Release toolchain: MSVC 19.51.36260.0, Windows SDK 10.0.26100.0, CMake 4.4.4. Ve
 
 This build is unsigned. Clean Windows 10 and Windows 11 acceptance, additional corruption/low-disk and password variants, and visual/input-device verification remain outstanding. The file is intended for local testing only.
 
-Use Source SHA-256 to fingerprint the entire source even when its container is unsupported. Pause or cancel the scan as needed. Compare the result with a trusted reference. This operation does not authenticate or extract the contents. Protected OPS extraction remains unsupported.
+Use Source SHA-256 to fingerprint the entire source even when its container is unsupported. Pause or cancel the scan as needed. Compare the result with a trusted reference. This operation does not authenticate or extract the contents. Compatible `.ops` packages with a readable manifest are listed and extracted. Opaque OPS packages without a readable manifest are refused.
 
-OPS and native OFP packages open into the partition table. Extract selected or Extract all writes the listed files.
+`.ops` packages and native Qualcomm or MediaTek MTK `.ofp` packages open into the partition table. Extract selected or Extract all writes the listed files.
