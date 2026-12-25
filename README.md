@@ -1,10 +1,45 @@
 # Phoneway File Unpacker 1.7.0
 
-PHONEWAY TECHNICAL INSTITUTE | Windows 10 x64, Windows 11 x64, and later Windows | Portable local development build
+**Free Windows file unpacker for ZIP, 7Z, RAR, TAR, firmware images, and safe extraction.**
 
-Free native Windows x64 file unpacker. Download the portable EXE from [GitHub Releases](https://github.com/Phoneway/file-unpacker/releases/latest). No installer and no administrator rights.
+Phoneway File Unpacker is a native offline Windows x64 app from Phoneway Technical Institute. Open archives, preview files, verify checksums, and extract selected items from a portable EXE.
 
-![Phoneway File Unpacker](docs/screenshots/app.png)
+[Download File Unpacker EXE](https://github.com/Phoneway/file-unpacker/releases/latest) · [All Phoneway tools](https://github.com/Phoneway/phoneway-open-source) · [MIT License](LICENSE)
+
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?logo=windows&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-20%20Win32-00599C?logo=cplusplus&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-2ea44f)
+![Release](https://img.shields.io/github/v/release/Phoneway/file-unpacker)
+
+![Phoneway File Unpacker Windows archive extractor](docs/screenshots/app.png)
+
+## Features
+
+- ZIP, ZIP64, 7Z, RAR, TAR, GZIP, BZIP2, XZ, and Zstandard
+- Password ZIP support, preview, hashing, pause, and cancel
+- Android sparse/super images and supported OFP/OPS packages
+- Safe paths, output limits, and no overwrite of existing files
+- Dark theme and Light toggle
+- Portable EXE for Windows 10 x64, Windows 11 x64, and later Windows
+
+## Download
+
+Get `PhonewayFileUnpacker.exe` from [GitHub Releases](https://github.com/Phoneway/file-unpacker/releases/latest).
+
+## FAQ
+
+**Does it need an installer?** No. The release is a portable Windows EXE.  
+**Can I extract only selected files?** Yes. Check the files you want, then use Extract checked.  
+**Which Windows versions are supported?** Windows 10 x64, Windows 11 x64, and later Windows.
+
+## Keywords
+
+Windows file unpacker, free ZIP extractor, 7Z RAR unpacker, firmware image extractor, Phoneway File Unpacker, Windows 10 portable EXE.
+
+Use File Unpacker only with archives and firmware you are authorized to open.
+
+---
+
 
 Open `PhonewayFileUnpacker.exe`, select or drop a supported archive, supported OFP container or Android sparse/raw super image, and choose a destination folder. Navigate the archive folder tree or search names. Select entries and use Preview (first 4096 bytes in hexadecimal and ASCII), Extract selected or Extract all. Enter the password for supported encrypted ZIP files. The application streams extraction to disk and displays actual bytes written, plus percentage when all selected sizes are known. Pause and Resume suspend a running extraction or verification at a data-block boundary while keeping the process open. Cancel releases a paused worker and removes incomplete extraction output. Verify decodes archive payloads, validates available checksums and checks configured output limits without writing destination files. Successfully completed files and directory structure remain; incomplete output is removed. Preserve folders is enabled by default; uncheck it to use the original flattened extraction behavior. Unsafe paths, special links and conflicting existing files are rejected. The output limit defaults to 64 GiB and is configurable. The original archive is read only.
 
